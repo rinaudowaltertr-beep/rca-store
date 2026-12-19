@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>RCA Store</title>
+  <meta name="theme-color" content="#0a0f1c">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #0a0f1c;
+      color: #f1f5f9;
+      padding-bottom: 85px;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #0066ff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 4px;
+    }
+
+    .brand h1 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, #38bdf8, #e2e8f0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-share-top {
+      background: #1e293b;
+      color: #38bdf8;
+      border: 1px solid #334155;
+      padding: 9px 11px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .btn-add {
+      background: #0066ff;
+      color: #ffffff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .search-box {
+      padding: 12px 16px;
+      background: #0f172a;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: #ffffff;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 16px;
+      scrollbar-width: none;
+    }
+
+    .categories::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .cat-btn.active {
+      background: #0066ff;
+      color: #ffffff;
+      border-color: #38bdf8;
+    }
+
+    .cat-btn.new-cat {
+      border-style: dashed;
+      color: #38bdf8;
+    }
+
+    .app-list {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .app-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .app-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .app-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 12px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: #0066ff;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 1px solid #475569;
+    }
+
+    .app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .app-details {
+      min-width: 0;
+    }
+
+    .app-details h3 {
+      font-size: 1.02rem;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .app-details span {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: #38bdf8;
+      margin-top: 3px;
+    }
+
+    .app-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-open {
+      background: #0066ff;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 9px 13px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-icon {
+      background: #334155;
+      color: #e2e8f0;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .btn-del {
+      color: #f87171;
+      font-weight: 700;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #1e293b;
+      border: 1px solid #38bdf8;
+      border-radius: 16px;
+      padding: 20px;
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-content h2 {
+      font-size: 1.15rem;
+      color: #ffffff;
+    }
+
+    .modal-content input,
+    .modal-content select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 0.95rem;
+    }
+
+    .modal-content label {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .modal-btns {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .modal-btns button {
+      flex: 1;
+      padding: 12px;
+      border-radius: 8px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-save {
+      background: #0066ff;
+      color: #ffffff;
+    }
+
+    .btn-cancel {
+      background: #475569;
+      color: #ffffff;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0f172a;
+      border-top: 1px solid #334155;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 150;
+    }
+
+    .counter-btn {
+      background: #1e293b;
+      color: #38bdf8;
+      border: 1px solid #0066ff;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: #94a3b8;
+      padding: 30px 10px;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <img src="logo.png" alt="RCA" onerror="this.style.display='none'">
+      <h1>RCA Store</h1>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn-share-top" title="Compartir tienda" onclick="compartir('RCA Store', window.location.href)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+      </button>
+      <button type="button" class="btn-add" onclick="abrirModalApp()">+ Agregar</button>
+    </div>
+  </header>
+
+  <div class="search-box">
+    <input type="text" id="buscador" placeholder="Buscar aplicación en la vitrina..." oninput="renderizarApps()">
+  </div>
+
+  <div class="categories" id="listaCategorias"></div>
+
+  <div class="app-list" id="listaApps"></div>
+
+  <div class="bottom-bar">
+    <span style="font-size: 0.85rem; color: #94a3b8;">Real Company Argentina</span>
+    <button type="button" class="counter-btn" id="contadorApps">Apps: 1</button>
+  </div>
+
+  <!-- Modal Agregar App -->
+  <div class="modal" id="modalApp">
+    <div class="modal-content">
+      <h2>Agregar a la Vitrina</h2>
+      <input type="text" id="appNombre" placeholder="Título de la aplicación">
+      <input type="url" id="appUrl" placeholder="Pegar enlace (https://...)">
+      <label>Elegir categoría:</label>
+      <select id="appCategoria"></select>
+      <label>Subir foto o ícono (galería o cámara):</label>
+      <input type="file" id="appFoto" accept="image/*">
+      <div class="modal-btns">
+        <button type="button" class="btn-cancel" onclick="cerrarModalApp()">Cancelar</button>
+        <button type="button" class="btn-save" onclick="guardarApp()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Nueva Categoría -->
+  <div class="modal" id="modalCat">
+    <div class="modal-content">
+      <h2>Nueva Categoría</h2>
+      <input type="text" id="nuevaCatNombre" placeholder="Nombre de la categoría">
+      <div class="modal-btns">
+        <button type="button" class="btn-cancel" onclick="cerrarModalCat()">Cancelar</button>
+        <button type="button" class="btn-save" onclick="guardarCategoria()">Crear</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ICONO_COMPARTIR = `
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="18" cy="5" r="3"></circle>
+        <circle cx="6" cy="12" r="3"></circle>
+        <circle cx="18" cy="19" r="3"></circle>
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+      </svg>
+    `;
+
+    const APP_INICIAL = [
+      {
+        id: 1,
+        nombre: 'RCA Navegador Buscador',
+        url: 'https://google.com',
+        categoria: 'Navegadores',
